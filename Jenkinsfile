@@ -11,7 +11,7 @@ pipeline {
   stages {
     stage('Checkout') {
       steps {
-        git 'https://github.com/YOUR-USERNAME/ci-cd-gke.git'
+        git 'https://github.com/souravkumar052/ci-cd-gke.git'
       }
     }
 
