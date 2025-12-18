@@ -2,16 +2,35 @@ pipeline {
   agent any
 
   environment {
-    PROJECT_ID = sh(script: "gcloud config get-value project", returnStdout: true).trim()
     REGION = "us-central1"
-    REPO = "dev-docker-repo"
-    IMAGE = "${REGION}-docker.pkg.dev/${PROJECT_ID}/${REPO}/nginx-app:${BUILD_NUMBER}"
+    REPO   = "dev-docker-repo"
   }
 
   stages {
+
     stage('Checkout') {
       steps {
-        git 'https://github.com/souravkumar052/ci-cd-gke.git'
+        git branch: 'main',
+            url: 'https://github.com/souravkumar052/ci-cd-gke.git'
+      }
+    }
+
+    stage('Set Variables') {
+      steps {
+        script {
+          env.PROJECT_ID = sh(
+            script: "gcloud config get-value project",
+            returnStdout: true
+          ).trim()
+
+          env.IMAGE = "${REGION}-docker.pkg.dev/${PROJECT_ID}/${REPO}/nginx-app:${BUILD_NUMBER}"
+        }
+      }
+    }
+
+    stage('Docker Auth') {
+      steps {
+        sh 'gcloud auth configure-docker us-central1-docker.pkg.dev --quiet'
       }
     }
 
