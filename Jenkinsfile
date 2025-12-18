@@ -8,12 +8,12 @@ pipeline {
 
   stages {
 
-    stage('Checkout') {
-      steps {
-        git branch: 'main',
-            url: 'https://github.com/souravkumar052/ci-cd-gke.git'
-      }
-    }
+#    stage('Checkout') {
+#      steps {
+#        git branch: 'main',
+#            url: 'https://github.com/souravkumar052/ci-cd-gke.git'
+#      }
+#    }
 
     stage('Set Variables') {
       steps {
