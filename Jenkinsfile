@@ -67,7 +67,7 @@ pipeline {
       steps {
         sh '''
           sed -i "s|IMAGE_PLACEHOLDER|$IMAGE|g" k8s-apps/deployment.yaml
-          kubectl apply -f k8s-apps/
+          kubectl apply -f k8s-apps/ --request-timeout=120s
         '''
       }
     }
