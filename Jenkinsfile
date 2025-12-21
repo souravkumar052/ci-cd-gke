@@ -46,6 +46,23 @@ pipeline {
       }
     }
 
+    stage('GKE Auth') {
+      steps {
+        sh '''
+          export GOOGLE_APPLICATION_CREDENTIALS=/var/lib/jenkins/gcp-sa.json
+          export USE_GKE_GCLOUD_AUTH_PLUGIN=True
+
+          gcloud auth activate-service-account \
+          --key-file=$GOOGLE_APPLICATION_CREDENTIALS
+
+          gcloud config set project souravgke
+
+          gcloud container clusters get-credentials jenkins-gke-cluster \
+          --zone us-central1-a
+          '''
+  }
+}
+
     stage('Deploy to GKE') {
       steps {
         sh '''
